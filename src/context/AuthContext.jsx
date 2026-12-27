@@ -27,7 +27,6 @@ export function AuthProvider({ children }) {
   }, [state.user]);
 
   const login = useCallback(async ({ username, password }) => {
-    // 1) пользователи, зарегистрированные в этом приложении (fakestoreapi их не сохраняет)
     const localUser = readStorage(STORAGE_KEYS.users, []).find(
       (u) => u.username === username && u.password === password
     );
@@ -37,7 +36,6 @@ export function AuthProvider({ children }) {
       return;
     }
 
-    // 2) пользователи fakestoreapi
     try {
       const { token } = await loginRequest(username, password);
       dispatch({ type: 'LOGIN', payload: { username, token } });
@@ -58,7 +56,6 @@ export function AuthProvider({ children }) {
     try {
       await registerRequest({ username: data.username, email: data.email, password: data.password });
     } catch {
-      // fakestoreapi — тестовое API; даже если запрос не прошёл, храним пользователя локально
     }
 
     users.push(data);

@@ -1,6 +1,5 @@
 import { forwardRef, useId } from 'react';
 
-// text / email / password / number ... и checkbox / radio (label рисуется справа)
 const Input = forwardRef(function Input({ label, error, type = 'text', ...rest }, ref) {
   const id = useId();
   const isCheck = type === 'checkbox' || type === 'radio';

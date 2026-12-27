@@ -1,10 +1,5 @@
 import { useCallback, useState } from 'react';
 
-/**
- * Общая логика controlled-форм (Login, Register, Settings):
- * values, errors, handleChange, handleSubmit (с валидацией), reset.
- * initialValues должен быть стабильным объектом (константа вне компонента).
- */
 export default function useForm({ initialValues, validate, onSubmit }) {
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState({});

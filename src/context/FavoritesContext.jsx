@@ -3,7 +3,6 @@ import { readStorage, STORAGE_KEYS, writeStorage } from '../utils/helpers.js';
 
 const FavoritesContext = createContext(null);
 
-// В избранном храним только id — данные товара берём из API (без дублирования информации)
 export function FavoritesProvider({ children }) {
   const [favoriteIds, setFavoriteIds] = useState(() => readStorage(STORAGE_KEYS.favorites, []));
 

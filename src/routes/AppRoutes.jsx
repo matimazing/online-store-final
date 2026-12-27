@@ -26,7 +26,6 @@ export default function AppRoutes() {
         <Route path="login" element={<LoginPage />} />
         <Route path="register" element={<RegisterPage />} />
 
-        {/* защищённые страницы + вложенные маршруты через Outlet */}
         <Route element={<ProtectedRoute />}>
           <Route path="profile" element={<ProfilePage />}>
             <Route index element={<ProfileInfo />} />

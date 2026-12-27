@@ -11,7 +11,6 @@ export default function FavoritesPage() {
   const { favoriteIds } = useFavorites();
   const hasFavorites = favoriteIds.length > 0;
 
-  // если избранного нет, запрос не нужен (path = null)
   const { data, loading, error, refetch } = useFetch(hasFavorites ? endpoints.products : null);
   const actions = useProductActions();
 

@@ -1,6 +1,5 @@
 export const formatPrice = (value) => `$${Number(value).toFixed(2)}`;
 
-// ---------- localStorage ----------
 export function readStorage(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
@@ -14,7 +13,6 @@ export function writeStorage(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {
-    // хранилище недоступно — приложение продолжит работать без сохранения
   }
 }
 
@@ -26,7 +24,6 @@ export const STORAGE_KEYS = {
   orders: 'store_orders',
 };
 
-// ---------- заказы ----------
 export function getOrders(username) {
   return readStorage(STORAGE_KEYS.orders, []).filter((order) => order.username === username);
 }
@@ -36,7 +33,6 @@ export function saveOrder(order) {
   writeStorage(STORAGE_KEYS.orders, [order, ...orders]);
 }
 
-// ---------- каталог: фильтрация и сортировка ----------
 export const SORT_OPTIONS = [
   { value: 'default', label: 'По умолчанию' },
   { value: 'price-asc', label: 'Сначала дешёвые' },
@@ -68,6 +64,5 @@ export function filterAndSortProducts(products, { query = '', category = 'all', 
   }
 }
 
-// ---------- валидация форм ----------
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const isEmail = (value) => EMAIL_RE.test(value);

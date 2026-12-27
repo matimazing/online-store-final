@@ -1,4 +1,3 @@
-// Все обращения к fakestoreapi находятся здесь, компоненты про fetch ничего не знают.
 export const API_URL = 'https://fakestoreapi.com';
 
 export const endpoints = {
@@ -25,7 +24,6 @@ export async function request(path, options = {}) {
   try {
     return await response.json();
   } catch {
-    // fakestoreapi на несуществующий id отвечает пустым телом
     return null;
   }
 }

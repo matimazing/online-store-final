@@ -8,7 +8,6 @@ import { products } from './fixtures.js';
 const ok = (data) => ({ ok: true, status: 200, json: async () => data });
 const notFound = () => ({ ok: false, status: 404, json: async () => ({}) });
 
-// подменяем fetch: тесты не ходят в настоящий fakestoreapi
 export function mockApi() {
   const fetchMock = vi.fn(async (url, options = {}) => {
     const path = String(url).replace(API_URL, '');

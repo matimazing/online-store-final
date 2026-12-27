@@ -2,7 +2,6 @@ import { NavLink, Outlet } from 'react-router-dom';
 
 const linkClass = ({ isActive }) => (isActive ? 'nav-link active' : 'nav-link');
 
-// Layout профиля: общая шапка + <Outlet /> для вложенных страниц
 export default function ProfilePage() {
   return (
     <section>

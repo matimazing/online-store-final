@@ -13,7 +13,6 @@ export default function ProductDetailsPage() {
   const { data, loading, error, refetch } = useFetch(endpoints.product(id));
   const { favoriteSet, onAddToCart, onToggleFavorite } = useProductActions();
 
-  // если страницу открыли по прямой ссылке, истории нет — идём в каталог
   function goBack() {
     if (location.key === 'default') navigate('/products');
     else navigate(-1);

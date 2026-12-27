@@ -13,7 +13,6 @@ export default function ProductsPage() {
   const { data, loading, error, refetch } = useFetch(endpoints.products);
   const actions = useProductActions();
 
-  // фильтры живут в URL (useSearchParams) — ссылкой можно поделиться, «Назад» работает
   const [searchParams, setSearchParams] = useSearchParams();
   const query = searchParams.get('q') || '';
   const category = searchParams.get('category') || 'all';
@@ -22,8 +21,6 @@ export default function ProductsPage() {
   const [search, setSearch] = useState(query);
   const debouncedSearch = useDebounce(search, 500);
 
-  // setSearchParams меняет идентичность при каждой смене URL — держим её в ref,
-  // чтобы updateParam был стабильным и useEffect ниже не запускался лишний раз
   const setParamsRef = useRef(setSearchParams);
   setParamsRef.current = setSearchParams;
 
@@ -39,7 +36,6 @@ export default function ProductsPage() {
     );
   }, []);
 
-  // в URL попадает уже «успокоившееся» значение поиска
   useEffect(() => {
     updateParam('q', debouncedSearch.trim(), '');
   }, [debouncedSearch, updateParam]);
@@ -49,7 +45,6 @@ export default function ProductsPage() {
     [data]
   );
 
-  // useMemo: фильтрация + сортировка пересчитываются только при смене данных или фильтров
   const visibleProducts = useMemo(
     () => filterAndSortProducts(data ?? [], { query, category, sort }),
     [data, query, category, sort]

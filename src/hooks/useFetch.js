@@ -1,10 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { request } from '../services/api.js';
 
-/**
- * useFetch('/products') -> { data, loading, error, refetch }
- * Сам запрос выполняет services/api.js. Если path = null — запрос пропускается.
- */
 export default function useFetch(path) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(Boolean(path));

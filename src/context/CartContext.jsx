@@ -51,7 +51,6 @@ export function CartProvider({ children }) {
     writeStorage(STORAGE_KEYS.cart, state.items);
   }, [state.items]);
 
-  // функции стабильны (useCallback) — иначе React.memo у CartItem / ProductCard был бы бесполезен
   const addItem = useCallback((product) => dispatch({ type: 'ADD', payload: { product } }), []);
   const removeItem = useCallback((id) => dispatch({ type: 'REMOVE', payload: { id } }), []);
   const setQuantity = useCallback(
