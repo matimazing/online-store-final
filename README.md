@@ -4,7 +4,7 @@ React 18, Vite, React Router 6, Context API, Fetch API, CSS, Vitest, React Testi
 
 API: https://fakestoreapi.com
 
-Standalone single-page shop. Features: search, category filters and sorting in URL, cart, favorites, mock auth, protected profile, registration with client validation, persistent light/dark theme, dynamic page titles, accessible loading/empty/error states.
+FORMA is a responsive standalone fashion-led online shop. Features: search, category filters and sorting in URL, cart, favorites, mock auth, protected profile, registration with client validation, persistent light/dark theme, dynamic page titles, accessible loading/empty/error states.
 
 BrowserRouter requires SPA fallback to index.html on hosting. Local Vite dev/preview configure it automatically. Authentication is a classroom demo, not production security: do not use a real password.
 
@@ -38,6 +38,6 @@ src/
 └── tests/      сценарии на Vitest + React Testing Library
 ```
 
-## FORMA redesign
+## FORMA storefront
 
-This branch updates the visual storefront, product cards and responsive navigation without changing the existing React contexts, form logic, API, cart or routes. The main branch retains the original exam submission.
+FORMA is the primary project. It retains the existing React contexts, form logic, API, cart and routes. The original online store is preserved in the online-store-original branch.
