@@ -37,3 +37,7 @@ src/
 ├── routes/     AppRoutes · ProtectedRoute
 └── tests/      сценарии на Vitest + React Testing Library
 ```
+
+## FORMA redesign
+
+This branch updates the visual storefront, product cards and responsive navigation without changing the existing React contexts, form logic, API, cart or routes. The main branch retains the original exam submission.

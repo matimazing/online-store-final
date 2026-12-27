@@ -18,6 +18,6 @@ export default function usePageTitle() {
   useEffect(() => {
     const normalized = pathname.replace(/\/$/, '') || '/';
     const title = TITLES[normalized] || (normalized.startsWith('/products/') ? 'Товар' : '404');
-    document.title = title + ' | Online Store';
+    document.title = title + ' | FORMA';
   }, [pathname]);
 }

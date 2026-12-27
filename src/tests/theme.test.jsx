@@ -20,9 +20,9 @@ describe("Theme and titles", () => {
   it("updates page title on navigation", async () => {
     const user = userEvent.setup();
     renderApp("/login");
-    expect(document.title).toBe("\u0412\u0445\u043e\u0434 | Online Store");
+    expect(document.title).toBe("\u0412\u0445\u043e\u0434 | FORMA");
     await user.click(screen.getByRole("link", { name: "\u041a\u0430\u0442\u0430\u043b\u043e\u0433" }));
-    expect(document.title).toBe("\u041a\u0430\u0442\u0430\u043b\u043e\u0433 | Online Store");
+    expect(document.title).toBe("\u041a\u0430\u0442\u0430\u043b\u043e\u0433 | FORMA");
     expect(await screen.findByText("Fjallraven Backpack")).toBeInTheDocument();
   });
 });
