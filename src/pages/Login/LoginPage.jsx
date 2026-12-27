@@ -6,6 +6,7 @@ export default function LoginPage() {
     <section>
       <h1>Вход</h1>
       <p className="muted">Тестовый пользователь: mor_2314 / 83r5^_</p>
+      <p className="muted">Demo only. Do not use a real password.</p>
       <LoginForm />
       <p>
         Нет аккаунта? <Link to="/register">Зарегистрироваться</Link>

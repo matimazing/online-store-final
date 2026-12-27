@@ -1,5 +1,7 @@
 # Online Store — SFT6311 Front-end Development
 
+Live demo: https://matimazing.github.io/online-store-final/
+
 React 18, Vite, React Router 6, Context API, Fetch API, CSS, Vitest, React Testing Library.
 
 API: https://fakestoreapi.com
